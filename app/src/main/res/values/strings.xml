@@ -1,3 +1,76 @@
 <resources>
     <string name="app_name">Handa</string>
+
+    <!-- Login -->
+    <string name="login_tagline">Be ready. Stay connected.</string>
+    <string name="label_email">Email</string>
+    <string name="hint_email">you@example.com</string>
+    <string name="label_password">Password</string>
+    <string name="action_login">Log in</string>
+    <string name="action_create_account">Create account</string>
+    <string name="divider_or">or</string>
+    <string name="action_continue_google">Continue with Google</string>
+    <string name="login_footnote">Once signed in, evacuation centers and hotlines stay available offline.</string>
+    <string name="show_password">Show password</string>
+    <string name="hide_password">Hide password</string>
+
+    <!-- Register -->
+    <string name="register_title">Create your account</string>
+    <string name="label_full_name">Full name</string>
+    <string name="label_barangay">Barangay</string>
+    <string name="barangay_helper">The barangay where you live</string>
+    <string name="label_confirm_password">Confirm password</string>
+    <string name="action_have_account">I already have an account</string>
+
+    <!-- Input validation -->
+    <string name="error_empty_name">Enter your name.</string>
+    <string name="error_empty_email">Enter your email.</string>
+    <string name="error_invalid_email">Enter a valid email address.</string>
+    <string name="error_empty_password">Enter your password.</string>
+    <string name="error_weak_password">Use at least 8 characters.</string>
+    <string name="error_password_mismatch">Passwords do not match.</string>
+    <string name="error_empty_barangay">Enter your barangay.</string>
+
+    <!-- Auth errors -->
+    <string name="auth_error_invalid_credentials">Wrong email or password.</string>
+    <string name="auth_error_email_in_use">An account with this email already exists.</string>
+    <string name="auth_error_weak_password">That password is too weak. Try a longer one.</string>
+    <string name="auth_error_network">No connection. Logging in or registering needs internet.</string>
+    <string name="auth_error_too_many">Too many attempts. Try again in a few minutes.</string>
+    <string name="auth_error_google_not_configured">Google sign-in is not set up in this build.</string>
+    <string name="auth_error_no_google_account">No Google account found on this phone.</string>
+    <string name="auth_error_unknown">Something went wrong. Please try again.</string>
+
+    <!-- Home / account -->
+    <string name="home_title">Evacuation Centers</string>
+    <string name="action_logout">Log out</string>
+    <string name="logout_title">Log out of Handa?</string>
+    <string name="logout_message">Saved data on this phone will be cleared.</string>
+    <string name="logout_unsynced_warning">%1$d item(s) are still waiting to sync and will be lost if you log out.</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save</string>
+    <string name="action_later">Later</string>
+    <string name="barangay_prompt_title">Set your barangay</string>
+    <string name="barangay_prompt_message">Enter your barangay so Handa can show information for your area.</string>
+
+    <!-- Notifications & Channels -->
+    <string name="channel_emergency_name">Emergency Alerts</string>
+    <string name="channel_emergency_description">High-priority disaster warnings and evacuation orders</string>
+    <string name="channel_advisories_name">Advisories</string>
+    <string name="channel_advisories_description">General weather updates and municipal announcements</string>
+    <string name="channel_sync_name">Background Sync</string>
+    <string name="channel_sync_description">Status of background data synchronization</string>
+
+    <!-- Alerts & Reports -->
+    <string name="alert_banner_tap">Tap to view details</string>
+    <string name="action_dismiss">Dismiss</string>
+    <string name="alert_detail_title">Alert Details</string>
+    <string name="action_back">Back</string>
+    <string name="alert_not_found">Alert not found.</string>
+    <string name="alert_severity_info">Advisory</string>
+    <string name="alert_severity_warning">Warning</string>
+    <string name="alert_severity_evacuate">Evacuate Immediately</string>
+    <string name="report_detail_title">Report Details</string>
+    <string name="report_detail_placeholder">Report #%1$s details will appear here.</string>
+
 </resources>
