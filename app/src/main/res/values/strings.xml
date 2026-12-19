@@ -37,7 +37,7 @@
     <string name="auth_error_weak_password">That password is too weak. Try a longer one.</string>
     <string name="auth_error_network">No connection. Logging in or registering needs internet.</string>
     <string name="auth_error_too_many">Too many attempts. Try again in a few minutes.</string>
-    <string name="auth_error_google_not_configured">Google sign-in is not set up in this build.</string>
+    <string name="auth_error_google_not_configured">Google sign-in is not set up yet. It needs google-services.json and HANDA_WEB_CLIENT_ID (see README).</string>
     <string name="auth_error_no_google_account">No Google account found on this phone.</string>
     <string name="auth_error_unknown">Something went wrong. Please try again.</string>
 
@@ -50,27 +50,29 @@
     <string name="action_cancel">Cancel</string>
     <string name="action_save">Save</string>
     <string name="action_later">Later</string>
+    <string name="action_back">Back</string>
+    <string name="action_dismiss">Dismiss</string>
     <string name="barangay_prompt_title">Set your barangay</string>
     <string name="barangay_prompt_message">Enter your barangay so Handa can show information for your area.</string>
 
-    <!-- Notifications & Channels -->
+    <!-- Notifications & Banners -->
     <string name="channel_emergency_name">Emergency Alerts</string>
-    <string name="channel_emergency_description">High-priority disaster warnings and evacuation orders</string>
+    <string name="channel_emergency_description">Critical emergency warnings and evacuation orders.</string>
     <string name="channel_advisories_name">Advisories</string>
-    <string name="channel_advisories_description">General weather updates and municipal announcements</string>
+    <string name="channel_advisories_description">General community advisories and updates.</string>
     <string name="channel_sync_name">Background Sync</string>
-    <string name="channel_sync_description">Status of background data synchronization</string>
-
-    <!-- Alerts & Reports -->
+    <string name="channel_sync_description">Notifications for background sync progress.</string>
     <string name="alert_banner_tap">Tap to view details</string>
-    <string name="action_dismiss">Dismiss</string>
-    <string name="alert_detail_title">Alert Details</string>
-    <string name="action_back">Back</string>
+
+    <!-- Alert Details -->
+    <string name="alert_detail_title">Alert Detail</string>
     <string name="alert_not_found">Alert not found.</string>
-    <string name="alert_severity_info">Advisory</string>
+    <string name="alert_severity_info">Info</string>
     <string name="alert_severity_warning">Warning</string>
-    <string name="alert_severity_evacuate">Evacuate Immediately</string>
-    <string name="report_detail_title">Report Details</string>
-    <string name="report_detail_placeholder">Report #%1$s details will appear here.</string>
+    <string name="alert_severity_evacuate">Evacuate</string>
+
+    <!-- Report Details -->
+    <string name="report_detail_title">Report Detail</string>
+    <string name="report_detail_placeholder">Report ID: %1$s</string>
 
 </resources>

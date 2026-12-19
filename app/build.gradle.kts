@@ -9,7 +9,7 @@ plugins {
 }
 
 // Firebase plugin is applied only when google-services.json exists, so the project still
-// compiles without a Firebase project. The app itself needs the file to run (Auth/FCM/Firestore).
+// compiles without a Firebase project. The app itself needs the file to run (Auth/Firestore).
 if (file("google-services.json").exists()) {
     apply(plugin = "com.google.gms.google-services")
 }
@@ -96,8 +96,8 @@ dependencies {
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.auth)
     implementation(libs.firebase.firestore)
-    implementation(libs.firebase.storage)
     implementation(libs.firebase.messaging)
+    implementation(libs.firebase.storage)
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
