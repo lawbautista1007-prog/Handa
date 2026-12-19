@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -6,10 +8,18 @@ plugins {
     alias(libs.plugins.hilt)
 }
 
-// Firebase plugin is applied only when google-services.json exists (added in Week 3-4),
-// so the Week 1-2 skeleton builds without a Firebase project.
+// Firebase plugin is applied only when google-services.json exists, so the project still
+// compiles without a Firebase project. The app itself needs the file to run (Auth/Firestore).
 if (file("google-services.json").exists()) {
     apply(plugin = "com.google.gms.google-services")
+}
+
+// Google Sign-In needs the *web* OAuth client ID from the Firebase console
+// (Authentication > Sign-in method > Google > Web SDK configuration).
+// Put it in local.properties (git-ignored):  HANDA_WEB_CLIENT_ID=1234-abc.apps.googleusercontent.com
+val localProperties = Properties().apply {
+    val file = rootProject.file("local.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
 }
 
 android {
@@ -22,6 +32,12 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "1.0.0"
+
+        buildConfigField(
+            "String",
+            "GOOGLE_WEB_CLIENT_ID",
+            "\"${localProperties.getProperty("HANDA_WEB_CLIENT_ID", "")}\""
+        )
     }
 
     buildTypes {
@@ -37,7 +53,10 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = "17" }
-    buildFeatures { compose = true }
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
 }
 
 dependencies {
@@ -59,8 +78,15 @@ dependencies {
     implementation(libs.hilt.navigation.compose)
 
     implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.kotlinx.coroutines.play.services) // Task.await() for Firebase calls
 
-    // Added now, used in later weeks
+    // Auth + session (Week 3-4)
+    implementation(libs.androidx.datastore.preferences)
+    implementation(libs.androidx.credentials)
+    implementation(libs.androidx.credentials.play.services.auth)
+    implementation(libs.google.id)
+
+    // Room / WorkManager: used from Week 5-8
     implementation(libs.room.runtime)
     implementation(libs.room.ktx)
     ksp(libs.room.compiler)
@@ -70,8 +96,8 @@ dependencies {
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.auth)
     implementation(libs.firebase.firestore)
-    implementation(libs.firebase.storage)
     implementation(libs.firebase.messaging)
+    implementation(libs.firebase.storage)
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
