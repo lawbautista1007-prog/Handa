@@ -11,4 +11,11 @@ sealed class Destination(val route: String) {
         const val ARG_ALERT_ID = "alertId"
     }
     data object Checklist : Destination("checklist")
+    data object Reports : Destination("reports")
+    data object ReportForm : Destination("report/new")
+    data object ReportDetail : Destination("report/{reportId}") {
+        fun create(reportId: String) = "report/$reportId"
+        const val ARG_REPORT_ID = "reportId"
+    }
+    data object SyncQueue : Destination("sync")
 }
