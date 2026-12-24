@@ -1,6 +1,7 @@
 package com.teamname.handa.di
 
 import com.teamname.handa.data.local.session.DefaultSessionProvider
+import com.teamname.handa.data.network.AndroidNetworkMonitor
 import com.teamname.handa.data.repository.RoomAlertRepository
 import com.teamname.handa.data.repository.RoomChecklistRepository
 import com.teamname.handa.data.repository.RoomEvacuationCenterRepository
@@ -10,8 +11,11 @@ import com.teamname.handa.domain.repository.AlertRepository
 import com.teamname.handa.domain.repository.ChecklistRepository
 import com.teamname.handa.domain.repository.EvacuationCenterRepository
 import com.teamname.handa.domain.repository.HotlineRepository
+import com.teamname.handa.domain.repository.NetworkMonitor
 import com.teamname.handa.domain.repository.ReportRepository
 import com.teamname.handa.domain.repository.SessionProvider
+import com.teamname.handa.domain.repository.SyncScheduler
+import com.teamname.handa.work.WorkManagerSyncScheduler
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -55,6 +59,18 @@ abstract class RepositoryModule {
     abstract fun bindChecklistRepository(
         impl: RoomChecklistRepository
     ): ChecklistRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindNetworkMonitor(
+        impl: AndroidNetworkMonitor
+    ): NetworkMonitor
+
+    @Binds
+    @Singleton
+    abstract fun bindSyncScheduler(
+        impl: WorkManagerSyncScheduler
+    ): SyncScheduler
 
     @Binds
     @Singleton

@@ -10,3 +10,8 @@ annotation class IoDispatcher
 @Qualifier
 @Retention(AnnotationRetention.BINARY)
 annotation class AccountDataStore
+
+/** Long-lived coroutine scope that follows the app process (used for sync triggers). */
+@Qualifier
+@Retention(AnnotationRetention.BINARY)
+annotation class ApplicationScope
