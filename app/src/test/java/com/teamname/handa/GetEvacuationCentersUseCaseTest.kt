@@ -21,6 +21,8 @@ class GetEvacuationCentersUseCaseTest {
             override fun observeCenters(): Flow<List<EvacuationCenter>> = flowOf(
                 listOf(center("1", "A Full", 10, 10), center("2", "B Open", 10, 2))
             )
+
+            override suspend fun replaceAll(centers: List<EvacuationCenter>) = Unit
         }
         val result = GetEvacuationCentersUseCase(repo)().first()
         assertEquals(listOf("2", "1"), result.map { it.id })
